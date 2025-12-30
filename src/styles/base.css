@@ -1,0 +1,109 @@
+/* --- CSS Variables --- */
+:root {
+    --primary-color: #d24726;
+    --bg-dark: #2b2b2b;
+    --bg-panel: #f3f2f1;
+    --border-color: #e1dfdd;
+    --slide-bg: #ffffff;
+    --accent-blue: #0078d4;
+}
+
+/* --- Global Reset --- */
+* { box-sizing: border-box; user-select: none; }
+
+/* --- Body --- */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--bg-dark);
+    color: #333;
+}
+
+/* --- Header --- */
+header {
+    height: 50px;
+    background-color: var(--primary-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    justify-content: space-between;
+    z-index: 100;
+}
+
+.brand { font-weight: bold; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+.toolbar { display: flex; gap: 5px; }
+
+.tool-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    padding: 8px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-size: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 50px;
+}
+.tool-btn i { margin-bottom: 2px; font-size: 1rem; }
+.tool-btn:hover { background: rgba(255,255,255,0.3); }
+.tool-btn.primary { background-color: white; color: var(--primary-color); font-weight: bold; }
+
+/* --- Layout --- */
+.main-container { display: flex; flex: 1; height: calc(100vh - 50px); }
+
+/* --- Sidebar --- */
+.sidebar {
+    width: 200px;
+    background-color: var(--bg-panel);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.slide-thumb {
+    aspect-ratio: 16/9;
+    background: white;
+    margin: 10px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.slide-thumb.active { border-color: var(--accent-blue); transform: scale(1.02); }
+.slide-number { position: absolute; bottom: 2px; left: 5px; font-size: 10px; color: #666; background: rgba(255,255,255,0.8); padding: 2px 4px; border-radius: 3px; }
+.add-slide-btn { margin: 10px; padding: 10px; background: white; border: 1px dashed #999; color: #666; cursor: pointer; text-align: center; border-radius: 4px; }
+.add-slide-btn:hover { background: #eaeaea; color: #333; }
+
+/* --- Workspace --- */
+.workspace { flex: 1; background-color: #e1dfdd; display: flex; justify-content: center; align-items: center; position: relative; overflow: auto; }
+#slide-canvas { width: 960px; height: 540px; background-color: var(--slide-bg); box-shadow: 0 0 20px rgba(0,0,0,0.2); position: relative; overflow: hidden; }
+
+/* --- Properties Panel --- */
+.properties-panel { width: 260px; background-color: var(--bg-panel); border-left: 1px solid var(--border-color); padding: 15px; display: flex; flex-direction: column; gap: 15px; overflow-y: auto; }
+.panel-section h3 { margin: 0 0 10px 0; font-size: 14px; text-transform: uppercase; color: #666; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+.form-group { margin-bottom: 10px; }
+.form-group label { display: block; font-size: 12px; margin-bottom: 4px; }
+.form-control { width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 3px; font-size: 13px; }
+
+/* --- Animations --- */
+.anim-fade-in { animation: fadeIn 1s forwards; }
+.anim-slide-up { animation: slideUp 0.8s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards; }
+.anim-zoom-in { animation: zoomIn 0.8s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(100px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes zoomIn { from { transform: scale(0.1); opacity: 0; } to { transform: scale(1); opacity: 1; } }

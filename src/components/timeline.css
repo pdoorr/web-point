@@ -1,0 +1,100 @@
+/* --- Timeline --- */
+#timeline-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+#timeline-ruler {
+    height: 24px;
+    background: #f0f0f0;
+    border-bottom: 1px solid #ddd;
+    position: relative;
+    margin-bottom: 5px;
+}
+
+.timeline-tick {
+    position: absolute;
+    bottom: 0;
+    width: 1px;
+    height: 10px;
+    background: #999;
+}
+
+.timeline-tick.major {
+    height: 16px;
+    background: #666;
+}
+
+.timeline-tick-label {
+    position: absolute;
+    bottom: 2px;
+    font-size: 9px;
+    color: #666;
+    transform: translateX(-50%);
+}
+
+#timeline-tracks {
+    position: relative;
+    min-height: 80px;
+    background: #fafafa;
+    border: 1px solid #e0e0e0;
+}
+
+.timeline-track {
+    height: 28px;
+    border-bottom: 1px solid #eee;
+    position: relative;
+    background: white;
+}
+
+.timeline-track:hover {
+    background: #f8f8f8;
+}
+
+.timeline-block {
+    position: absolute;
+    height: 22px;
+    top: 3px;
+    background: var(--accent-blue);
+    border-radius: 3px;
+    cursor: move;
+    display: flex;
+    align-items: center;
+    padding: 0 6px;
+    font-size: 10px;
+    color: white;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    user-select: none;
+    transition: box-shadow 0.15s;
+}
+
+.timeline-block:hover {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.timeline-block.selected {
+    background: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(210, 71, 38, 0.4);
+}
+
+.timeline-block.text { background: #4CAF50; }
+.timeline-block.shape { background: #2196F3; }
+.timeline-block.image { background: #FF9800; }
+.timeline-block.video { background: #9C27B0; }
+.timeline-block.text.selected { background: #388E3C; }
+.timeline-block.shape.selected { background: #1976D2; }
+.timeline-block.image.selected { background: #F57C00; }
+.timeline-block.video.selected { background: #7B1FA2; }
+
+.timeline-playhead {
+    position: absolute;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: #f44336;
+    z-index: 10;
+    pointer-events: none;
+}

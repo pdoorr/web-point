@@ -1,0 +1,47 @@
+/* --- Elements --- */
+.slide-element { position: absolute; cursor: move; border: 1px solid transparent; min-width: 20px; min-height: 20px; }
+.slide-element:hover { border: 1px dashed #ccc; }
+.slide-element.selected { border: 2px solid var(--accent-blue); z-index: 10; }
+
+/* Content Styles */
+.element-text { padding: 5px; outline: none; white-space: pre-wrap; cursor: text; }
+.element-shape { width: 100%; height: 100%; }
+
+/* Video Styles */
+.element-video-container { width: 100%; height: 100%; position: relative; background: #000; }
+.element-video { width: 100%; height: 100%; object-fit: contain; pointer-events: none; display: block; }
+
+.video-play-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.3);
+    opacity: 1;
+    transition: opacity 0.2s;
+    cursor: pointer;
+    pointer-events: auto;
+}
+/* Hide overlay when video is playing or dragging to see content clearly */
+.slide-element.video-playing .video-play-overlay { opacity: 0; pointer-events: none; }
+.slide-element.selected.video-playing .video-play-overlay { opacity: 0; }
+.play-btn { color: white; font-size: 2rem; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
+
+.element-img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+
+/* --- Resize Handles --- */
+.resize-handle {
+    width: 10px;
+    height: 10px;
+    background: white;
+    border: 1px solid var(--accent-blue);
+    position: absolute;
+    z-index: 20;
+    display: none;
+}
+.slide-element.selected .resize-handle { display: block; }
+.handle-nw { top: -6px; left: -6px; cursor: nw-resize; }
+.handle-ne { top: -6px; right: -6px; cursor: ne-resize; }
+.handle-sw { bottom: -6px; left: -6px; cursor: sw-resize; }
+.handle-se { bottom: -6px; right: -6px; cursor: se-resize; }

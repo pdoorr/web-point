@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebPoint - Modular Version</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./styles/base.css">
+    <link rel="stylesheet" href="./styles/elements.css">
+    <link rel="stylesheet" href="./components/timeline.css">
+    <link rel="stylesheet" href="./components/presentation.css">
+    <link rel="stylesheet" href="./ui/toast.css">
+    <link rel="stylesheet" href="./ui/properties.css">
+</head>
+<body>
+
+    <header>
+        <div class="brand"><i class="fa-solid fa-presentation-screen"></i> WebPoint</div>
+        <div class="toolbar">
+            <button class="tool-btn" id="btn-add-text"><i class="fa-solid fa-font"></i><span>Testo</span></button>
+            <button class="tool-btn" id="btn-add-shape"><i class="fa-solid fa-square"></i><span>Forma</span></button>
+            <button class="tool-btn" id="btn-upload-image"><i class="fa-solid fa-image"></i><span>Immagine</span></button>
+            <button class="tool-btn" id="btn-upload-video"><i class="fa-solid fa-video"></i><span>Video</span></button>
+            <button class="tool-btn" id="btn-delete"><i class="fa-solid fa-trash"></i><span>Elimina</span></button>
+            <button class="tool-btn" id="btn-export" title="Esporta progetto"><i class="fa-solid fa-download"></i></button>
+            <button class="tool-btn" id="btn-import" title="Importa progetto"><i class="fa-solid fa-upload"></i></button>
+            <button class="tool-btn" id="btn-clear" title="Nuovo progetto" style="background:#c00;"><i class="fa-solid fa-file-circle-xmark"></i></button>
+        </div>
+        <button class="tool-btn primary" id="btn-present"><i class="fa-solid fa-play"></i> Presentazione</button>
+    </header>
+
+    <input type="file" id="img-upload" accept="image/*" style="display: none">
+    <input type="file" id="video-upload" accept="video/*" style="display: none">
+
+    <div class="main-container">
+        <div class="sidebar" id="slide-list">
+            <div class="add-slide-btn" id="btn-add-slide"><i class="fa-solid fa-plus"></i> Nuova Slide</div>
+        </div>
+
+        <div class="workspace">
+            <div id="slide-canvas"></div>
+        </div>
+
+        <div class="properties-panel">
+            <div class="panel-section">
+                <h3>Modifica Elemento</h3>
+                <div id="no-selection-msg" style="color: #888; font-style: italic; font-size: 13px; text-align: center; margin-top: 20px;">Seleziona un elemento</div>
+                <div id="element-props" style="display: none;">
+                    <div id="dynamic-props"></div>
+                </div>
+            </div>
+            <div class="panel-section" id="anim-section" style="display: none;">
+                <h3>Animazione</h3>
+                <div class="form-group">
+                    <select class="form-control" id="prop-anim">
+                        <option value="none">Nessuna</option>
+                        <option value="fade-in">Fade In</option>
+                        <option value="slide-up">Slide Up</option>
+                        <option value="zoom-in">Zoom In</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Ritardo (secondi)</label>
+                    <input type="number" class="form-control" id="prop-anim-delay" min="0" max="60" step="0.1" value="0">
+                </div>
+            </div>
+            <div class="panel-section">
+                <h3>Timeline Animazioni</h3>
+                <div id="timeline-container">
+                    <div id="timeline-ruler"></div>
+                    <div id="timeline-tracks"></div>
+                </div>
+            </div>
+            <div class="panel-section">
+                <h3>Impostazioni Slide</h3>
+                <div class="form-group">
+                    <label>Sfondo</label>
+                    <input type="color" class="form-control" id="slide-bg-color" style="height: 40px;">
+                </div>
+                <button class="tool-btn" id="btn-delete-slide" style="background:#c00; color:white; width:100%; justify-content:center;">Elimina Slide</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="presentation-mode">
+        <div id="presentation-slide"></div>
+        <div class="presentation-controls">
+            <i class="fa-solid fa-chevron-left control-icon" id="btn-prev-slide"></i>
+            <span id="slide-counter">1 / 1</span>
+            <i class="fa-solid fa-chevron-right control-icon" id="btn-next-step"></i>
+            <i class="fa-solid fa-xmark control-icon" id="btn-stop-present" style="margin-left: 20px;"></i>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">Messaggio</div>
+
+    <script type="module" src="./index.js"></script>
+</body>
+</html>
